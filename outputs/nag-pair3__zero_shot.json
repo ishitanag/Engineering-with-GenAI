@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "MDPFuzz's GMM-based coverage guidance helps find more faults than fuzzing without it.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A presents MDPFuzz, which uses GMMs and DynEM to measure state-sequence freshness as coverage guidance, and reports finding many crash-triggering sequences. Paper B re-implements and replicates the method on the original and three new use cases and finds that the ablated fuzzer without coverage guidance outperforms MDPFuzz in most cases. Paper B therefore fails to reproduce the original conclusion that coverage guidance leads to more faults."
+}

@@ -1,0 +1,21 @@
+{
+  "pair_id": "nag-pair1",
+  "domain": "computer science (natural language processing / large language models)",
+  "paper_a": {
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "authors": "Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank Gupta, Bodhisattwa Prasad Majumder, Katherine Hermann, Sean Welleck, Amir Yazdanbakhsh, Peter Clark",
+    "year": 2023,
+    "doi_or_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/91edff07232fb1b55a505a9e9f6c0ff3-Paper-Conference.pdf"
+  },
+  "paper_b": {
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "authors": "Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying Song, Denny Zhou",
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/pdf/2310.01798"
+  },
+  "conflicting_claim": "Whether an LLM can improve its own output by critiquing it, with no external feedback and no extra training. Self-Refine reports gains on every task it tests. Huang et al. find no gain, or a loss, once oracle labels, a weak first prompt and unequal call budgets are removed.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Abstract and Section 3.3, Table 1: Self-Refine improves on the base model on all 7 tasks with GPT-3.5, ChatGPT and GPT-4, about 20% absolute on average. Constrained Generation (CommonGen-Hard, 20-30 concepts) is one of the largest gains. ChatGPT concept coverage goes from 44.0 to 67.0 in Appendix M, Table 18. Math Reasoning without oracle feedback gains almost nothing (ChatGPT 74.8 to 75.0, Table 1). Section 3.3 calls the efficacy there limited, and Appendix K.1, Table 14, shows larger gains only with oracle feedback.",
+  "evidence_b": "Section 3.2, Table 3 (self-correction with no oracle labels): accuracy drops on every benchmark. GPT-3.5 on CommonSenseQA goes from 75.8 to 38.1 after round 1 and 41.8 after round 2. GPT-4 on GSM8K goes from 95.5 to 91.5 to 89.0. Table 2: gains appear only when oracle labels decide when to stop. Section 4, Table 7: multi-agent debate does no better than self-consistency at the same number of responses. Section 5, Table 8: Paper B rewrites the initial Constrained Generation prompt to say 'include ALL concepts'. Plain prompting then scores 81.8, above Self-Refine's 67.0, and adding self-correction lowers it to 75.1. Paper B attributes Self-Refine's gain on this task to the weak initial prompt.",
+  "explanation": "Both papers ask whether an LLM can improve its own output from its own feedback. Paper A reports gains on seven tasks. Paper B argues those gains come from three things: oracle labels that decide when to stop, a first prompt that leaves out requirements the feedback prompt adds later, and more model calls than the baseline gets. With those fixed, self-correction does not help and often hurts on reasoning. The dispute is mostly about experimental design. There is also a scope gap: Paper B only claims this for reasoning, and Paper A's biggest gains are on other generation tasks. On math reasoning without oracle feedback the two papers' numbers agree, with roughly no gain."
+}

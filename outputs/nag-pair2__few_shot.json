@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Randomly replacing demonstration labels barely affects in-context learning performance.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that ground-truth labels in demonstrations are not required, since random labels barely hurt performance over 12 models. Paper B, motivated by this counter-intuitive result, finds that correct input-label mappings can have a significant impact depending on the configuration. The later paper thus contradicts the earlier claim that labels hardly matter."
+}

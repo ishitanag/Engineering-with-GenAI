@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether an LLM can improve its own outputs through self-generated feedback without any external feedback.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that Self-Refine, where the same LLM critiques and refines its own output, improves performance by about 20% absolute on average across seven tasks, including mathematical reasoning. Paper B reports that LLMs struggle to self-correct their reasoning without external feedback and that performance sometimes degrades after self-correction. The two papers therefore report opposing findings on the effectiveness of intrinsic self-correction."
+}

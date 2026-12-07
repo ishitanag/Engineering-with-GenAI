@@ -1,0 +1,11 @@
+{
+  "nag-pair1__zero_shot":  {"claim_correct": true, "explanation_score": 2, "notes": "Right question, but calls it a flat contradiction. Misses the cause (oracle stopping labels, weak initial prompt, unequal call budget)."},
+  "nag-pair1__structured": {"claim_correct": true, "explanation_score": 3, "notes": "Spots the task-scope gap (reasoning vs generation), which is a real part of the gold explanation, but misses the experimental-design issues."},
+  "nag-pair1__few_shot":   {"claim_correct": true, "explanation_score": 2, "notes": "Same as zero-shot: opposing findings, no cause given."},
+  "nag-pair2__zero_shot":  {"claim_correct": true, "explanation_score": 3, "notes": "Correct type and claim; does not say why results differ (Direct vs Channel, accuracy vs macro-F1)."},
+  "nag-pair2__structured": {"claim_correct": true, "explanation_score": 4, "notes": "Labels it methodological; defensible neighbour of gold. Correctly says the effect depends on configuration."},
+  "nag-pair2__few_shot":   {"claim_correct": true, "explanation_score": 3, "notes": "Correct type and claim; mentions configuration only in passing."},
+  "nag-pair3__zero_shot":  {"claim_correct": true, "explanation_score": 4, "notes": "Correct. Misses code/paper mismatches and the runtime cost of coverage."},
+  "nag-pair3__structured": {"claim_correct": true, "explanation_score": 4, "notes": "Correct, mentions extended use cases, random baseline and parameter study. Misses runtime cost."},
+  "nag-pair3__few_shot":   {"claim_correct": true, "explanation_score": 4, "notes": "Correct. Misses code/paper mismatches."}
+}

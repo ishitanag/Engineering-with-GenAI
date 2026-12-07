@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Coverage guidance with Gaussian Mixture Models makes MDPFuzz find more crash-triggering inputs.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A claims its GMM-based freshness guidance helps MDPFuzz find over 80 crash-triggering sequences per model and outperform an unguided variant. Paper B replicates the study at larger scale and finds that the ablated fuzzer without coverage guidance finds more faults in most cases. The original benefit of the coverage model therefore does not hold up on replication."
+}

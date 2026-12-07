@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "LLMs can improve their own outputs at test time by iteratively critiquing and refining them without external feedback.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A claims that Self-Refine improves outputs across all seven evaluated tasks by around 20% absolute using only the model's own feedback. Paper B finds that, for reasoning, LLMs cannot reliably self-correct without external feedback and may even get worse. The papers reach opposite conclusions about intrinsic self-correction."
+}

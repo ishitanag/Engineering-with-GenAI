@@ -1,0 +1,21 @@
+{
+  "pair_id": "nag-pair3",
+  "domain": "computer science (software testing / reinforcement learning)",
+  "paper_a": {
+    "title": "MDPFuzz: Testing Models Solving Markov Decision Processes",
+    "authors": "Qi Pang, Yuanyuan Yuan, Shuai Wang",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/pdf/2112.02807 (ISSTA 2022, https://doi.org/10.1145/3533767.3534388)"
+  },
+  "paper_b": {
+    "title": "Policy Testing with MDPFuzz (Replicability Study)",
+    "authors": "Quentin Mazouni, Helge Spieker, Arnaud Gotlieb, Mathieu Acher",
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/pdf/2502.19116 (ISSTA 2024, https://doi.org/10.1145/3650212.3680382)"
+  },
+  "conflicting_claim": "Whether the state-sequence coverage guidance in MDPFuzz (a GMM plus a DynEM 'freshness' score) helps the fuzzer find more crash-triggering inputs than the same fuzzer guided only by cumulative reward (the ablated 'Fuzzer').",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 7.2 (RQ2), Figure 7 and the answer to RQ2: with the same seed corpus, MDPFuzz guided by cumulative reward and sequence freshness finds many more crashes in 12 hours than the variant guided by reward alone. The authors present this as strong evidence that freshness helps. On ACAS Xu, the variant without freshness finds almost no new crashes after about 4 hours, while full MDPFuzz finds 37 more in the next 8. Figure 8 shows a larger covered state-sequence space with freshness guidance. Table 3 lists crashes per model in 12 hours (CARLA RL 161.7, ACAS Xu 135.7, Coop Navi 80.7). Four use cases (CARLA, ACAS Xu, Coop Navi, BipedalWalker), three runs each.",
+  "evidence_b": "Abstract and Section 4.3 (reproduction with the authors' code, bugs fixed): Fuzzer-O beats MDPFuzz-O in 3 of 4 use cases and agrees with the original result only on CARLA. In the other cases the coverage computation is so slow that Fuzzer-O runs as many tests in under 6 hours as MDPFuzz-O does in the full budget. Section 5.2 (re-implementation, RQ2, Figure 2): Fuzzer-R beats MDPFuzz-R, with 175% more faults on ACAS Xu and 33% more on CARLA at the end of testing. Coverage overhead more than doubles total runtime in every use case except CARLA. Section 5.3 (RQ3): results are not sensitive to K, tau or gamma, and no configuration justifies coverage guidance. Sections 4.1 and 4.2: the released code differs from the paper (a min(1, .) in the density ratio, GMMs updated with only the first state and 10% of the states, different default hyperparameters, a Fuzzer baseline for BipedalWalker only, and two bugs in Coop Navi).",
+  "explanation": "Paper A reports an ablation showing that its coverage guidance finds more crash-triggering inputs than reward-only guidance. Paper B first tries to reproduce this with the released code, then re-implements the algorithm from the paper with extra use cases, a random-testing baseline and a parameter study. The claim does not replicate. The ablated Fuzzer finds as many faults or more in almost all cases and runs cheaper, so Paper B concludes the coverage model is not needed. It also found mismatches between the code and the paper, and problems in the baseline implementation, which may explain Paper A's result. Paper B does confirm that MDPFuzz finds faults and beats random testing in 6 of 7 use cases. What fails is the added value of coverage guidance, not the tool as a whole."
+}

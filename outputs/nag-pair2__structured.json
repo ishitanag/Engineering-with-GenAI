@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Ground-truth labels in demonstrations are not required for in-context learning.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A concludes that random labels barely hurt in-context learning performance across many models and tasks. Paper B introduces new metrics (Label-Correctness Sensitivity and GLER) and finds that the impact of correct labels varies with the experimental configuration, such as template verbosity and model size. The difference in conclusions therefore appears to stem from differences in experimental setup and measurement rather than a flat contradiction."
+}

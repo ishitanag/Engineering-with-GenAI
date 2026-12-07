@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The GMM-based coverage guidance in MDPFuzz leads to finding more faults than the ablated fuzzer.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A introduces coverage guidance via GMMs and DynEM to favour fresh state sequences and evaluates it in an ablation study over four use cases. Paper B reproduces and re-implements the method, extends the evaluation to seven use cases, adds a random baseline and a parameter study, and finds that the ablated fuzzer outperforms MDPFuzz in most cases. Since Paper B explicitly sets out to verify Paper A's findings and cannot confirm them, this is a replication failure."
+}

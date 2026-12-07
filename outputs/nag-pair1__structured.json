@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether self-feedback without external signals improves LLM outputs.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A evaluates Self-Refine on seven diverse tasks, most of them generation tasks such as dialog response generation, and finds consistent improvements. Paper B restricts its claim to reasoning tasks and finds that intrinsic self-correction does not help and can hurt there. The disagreement may therefore come mainly from the different task scope rather than a direct contradiction, since only mathematical reasoning overlaps."
+}

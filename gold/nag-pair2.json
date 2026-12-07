@@ -1,0 +1,21 @@
+{
+  "pair_id": "nag-pair2",
+  "domain": "computer science (natural language processing / in-context learning)",
+  "paper_a": {
+    "title": "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+    "authors": "Sewon Min, Xinxi Lyu, Ari Holtzman, Mikel Artetxe, Mike Lewis, Hannaneh Hajishirzi, Luke Zettlemoyer",
+    "year": 2022,
+    "doi_or_url": "https://aclanthology.org/2022.emnlp-main.759.pdf"
+  },
+  "paper_b": {
+    "title": "Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations",
+    "authors": "Kang Min Yoo, Junyeob Kim, Hyuhng Joon Kim, Hyunsoo Cho, Hwiyeol Jo, Sang-Woo Lee, Sang-goo Lee, Taeuk Kim",
+    "year": 2022,
+    "doi_or_url": "https://aclanthology.org/2022.emnlp-main.155.pdf"
+  },
+  "conflicting_claim": "Whether the correctness of the input-label mapping in in-context demonstrations affects in-context learning performance. Paper A says ground-truth labels matter very little and random labels barely hurt. Paper B says correct labels have a substantial, often large effect.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Abstract and Section 4.1, Figure 3: replacing gold labels in the demonstrations with random labels lowers performance only slightly, by 0-5% absolute, across 12 models (GPT-2, MetaICL, GPT-J, fairseq, GPT-3) and 26 datasets. The average drop is 2.6% for classification and 1.7% for multi-choice, and classification is scored with macro-F1. Section 4.2, Figure 4: performance changes little as the share of correct labels varies, though GPT-J on classification drops nearly 10% with always-incorrect labels. Appendix C.2 / Figure 12 and the Limitation section list outlier datasets (for example about 14% absolute for financial_phrasebank with GPT-J) and mention Kim et al. (2022) as a later challenge.",
+  "evidence_b": "Section 1, Figure 1: on hate_speech18 with GPT-J, ground-truth labels and entirely wrong labels differ by up to 80% accuracy. Section 2.1, Figure 2: slightly different but valid settings lead to opposite conclusions. Min et al.'s setting is Channel inference, macro-F1 and 5 datasets. Paper B's setting is Direct inference, accuracy and all 17 datasets. Section 2.4.2, Table 1: aggregated sensitivity (performance regressed on the percentage of correct labels) is 0.300 for GPT-NeoX Direct and 0.309 for GPT-J Direct, with R^2 of 0.81-0.86. That is about 0.31 points of accuracy lost per point of label correctness. Section 2.4.3, Figure 3: dataset-level sensitivity reaches 0.815 on hate speech. Section 3: sensitivity is lower with the Channel method, calibration, more verbose templates and larger models.",
+  "explanation": "Paper A reports that replacing demonstration labels with random ones barely hurts in-context learning on average, and concludes that models do not rely much on the input-label mapping. Paper B re-runs the question and finds that label correctness matters. Accuracy falls roughly linearly as more labels are corrupted, and some datasets, such as hate speech, drop sharply. Much of the gap comes from setup choices: Channel vs Direct inference, macro-F1 vs accuracy, 26 vs 17 datasets, averaging vs per-dataset analysis, and template and length-normalization details. Paper B says Paper A's averages overgeneralize. The two are not fully opposed. Paper A's appendix lists dataset-level exceptions, and Paper B also finds insensitivity under some settings, such as Channel inference."
+}

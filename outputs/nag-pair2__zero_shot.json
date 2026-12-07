@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether correct (ground-truth) labels in in-context demonstrations matter for in-context learning performance.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A finds that randomly replacing labels in demonstrations barely hurts performance across 12 models, concluding that ground-truth labels are not required. Paper B re-examines this and finds that correct input-label mappings can substantially affect performance. The papers therefore reach opposing conclusions about the importance of ground-truth labels."
+}

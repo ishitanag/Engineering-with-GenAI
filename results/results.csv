@@ -1,0 +1,10 @@
+pair_id,strategy,valid_json,schema_ok,type_pred,type_gold,type_match,n_sentences,claim_correct,explanation_score,notes
+nag-pair1,few_shot,True,True,contradictory_results,methodological_disagreement,False,3,True,2,"Same as zero-shot: opposing findings, no cause given."
+nag-pair1,structured,True,True,definition_scope_mismatch,methodological_disagreement,False,3,True,3,"Spots the task-scope gap (reasoning vs generation), which is a real part of the gold explanation, but misses the experimental-design issues."
+nag-pair1,zero_shot,True,True,contradictory_results,methodological_disagreement,False,3,True,2,"Right question, but calls it a flat contradiction. Misses the cause (oracle stopping labels, weak initial prompt, unequal call budget)."
+nag-pair2,few_shot,True,True,contradictory_results,contradictory_results,True,3,True,3,Correct type and claim; mentions configuration only in passing.
+nag-pair2,structured,True,True,methodological_disagreement,contradictory_results,False,3,True,4,Labels it methodological; defensible neighbour of gold. Correctly says the effect depends on configuration.
+nag-pair2,zero_shot,True,True,contradictory_results,contradictory_results,True,3,True,3,"Correct type and claim; does not say why results differ (Direct vs Channel, accuracy vs macro-F1)."
+nag-pair3,few_shot,True,True,replication_failure,replication_failure,True,3,True,4,Correct. Misses code/paper mismatches.
+nag-pair3,structured,True,True,replication_failure,replication_failure,True,3,True,4,"Correct, mentions extended use cases, random baseline and parameter study. Misses runtime cost."
+nag-pair3,zero_shot,True,True,replication_failure,replication_failure,True,3,True,4,Correct. Misses code/paper mismatches and the runtime cost of coverage.
