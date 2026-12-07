@@ -49,3 +49,4 @@ Model used for the reported results: **Claude Opus 5.5, 7 December 2026, through
 ## Tools
 
 AI assistants used (details in the report): **Claude (Anthropic), for help with the code, for filling in the abstracts, for producing the model answers (see above) and for drafting the report. The gold labels and manual scores were checked by the author.**
+# Engineering-with-GenAI
